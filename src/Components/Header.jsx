@@ -10,7 +10,7 @@ export function Header({ maximal = false }) {
   };
 
   const handleSignUp = () => {
-    navigate('/entranceVerification');
+    navigate('/registration');
   };
 
   return (

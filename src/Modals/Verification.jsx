@@ -23,6 +23,7 @@ export function Verification({ onSubmit, onBack }) {
     }
   };
 
+
   const handleKeyDown = (e, index) => {
     if (e.key === 'Backspace' && !code[index] && index > 0) {
       inputs.current[index - 1].focus();
@@ -30,48 +31,55 @@ export function Verification({ onSubmit, onBack }) {
   };
 
   const handleBackRegistration = () => {
-    navigate('/registration');
+    if (onBack) {
+      onBack();
+    } else {
+      navigate('/registration'); 
+    }
   };
 
-  const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = (e) => { 
+    e.preventDefault();
 
-  const fullCode = code.join(''); 
+    const fullCode = code.join('');
 
-  if (fullCode.length !== 5) {
-    alert('Please enter the full 5-digit code');
-    return;
-  }
-
-  const email = localStorage.getItem("pendingEmail");
-
-  try {
-    const response = await fetch(backUrl + "/api/user/verification", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        email: email, 
-        code: fullCode
-      })
-    });
-
-    if (response.ok) {
-      const data = await response.json();
-      console.log("Verification successful:", data.status);
-      localStorage.removeItem("pendingEmail");
-      navigate("/login");
-    } else {
-      const error = await response.json();
-      console.error("Verification error:", error.message);
-      alert(error.message);
+    if (fullCode.length !== 5) {
+      console.log('FRONTEND MOCK: Please enter the full 5-digit code');
+      return;
     }
+    /*
+    const email = localStorage.getItem("pendingEmail");
+
+    try {
+      const response = await fetch(backUrl + "/api/user/verification", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: email, 
+          code: fullCode
+        })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        console.log("Verification successful:", data.status);
+        localStorage.removeItem("pendingEmail");
+        navigate("/login");
+      } else {
+        const error = await response.json();
+        console.error("Verification error:", error.message);
+        alert(error.message);
+      }
     } catch (err) {
       console.error("Unexpected error:", err);
       alert("Something went wrong. Try again later.");
     }
+    */
 
+    console.log(`FRONTEND MOCK: Verification code submitted: ${fullCode}. Navigating to /login...`);
+    navigate("/entrance");
     onSubmit?.(fullCode);
   };
 

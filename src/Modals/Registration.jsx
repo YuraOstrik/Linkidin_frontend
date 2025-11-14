@@ -36,7 +36,7 @@ export function Registration({ onSuccess, onSwitchToSignIn }) {
     if (!formData.LastName.trim()) newErrors.LastName = 'Last Name is required';
     if (!formData.Password) newErrors.Password = 'Password is required';
     if (!formData.ConfirmPassword) newErrors.ConfirmPassword = 'Confirm Password is required';
-    if (!formData.ProfileImageUrl) newErrors.ProfileImageUrl = 'Profile image is required';
+    // if (!formData.ProfileImageUrl) newErrors.ProfileImageUrl = 'Profile image is required';
 
     const passwordRequirements = [
       { test: /.{8,}/, message: 'Password must be at least 8 characters' },
@@ -79,29 +79,32 @@ export function Registration({ onSuccess, onSwitchToSignIn }) {
   
   const handleSubmit = (e) => {
   e.preventDefault();
-  if (!validate()) return;
-  const formData = new FormData(e.target);
+  if(validate()){
+    navigate("/verification");
+  }
+    
+  // const formData = new FormData(e.target);
 
-  fetch(backUrl + "/api/user/registration", {
-    method: "POST",
-    body: formData
-  })
-    .then(response => {
-      if (!response.ok) {
-        return response.text().then(text => {
-          throw new Error(text);
-        });
-      }
-      return response.json();
-    })
-    .then(data => {
-      console.log("Status:", data.Status);
-      navigate("/verification");
-    })
-    .catch(err => {
-      console.error(err);
-      alert(err.message);
-    });
+  // fetch(backUrl + "/api/user/registration", {
+  //   method: "POST",
+  //   body: formData
+  // })
+  //   .then(response => {
+  //     if (!response.ok) {
+  //       return response.text().then(text => {
+  //         throw new Error(text);
+  //       });
+  //     }
+  //     return response.json();
+  //   })
+  //   .then(data => {
+  //     console.log("Status:", data.Status);
+  //     navigate("/verification");
+  //   })
+  //   .catch(err => {
+  //     console.error(err);
+  //     alert(err.message);
+  //   });
 };
 
 
@@ -143,7 +146,7 @@ export function Registration({ onSuccess, onSwitchToSignIn }) {
           </div>
 
 
-          <div className="input-group1">
+          {/* <div className="input-group1">
             <input type="date" name="birthDate" value={formData.BirthDate} onChange={handleChange} />
           </div>
 
@@ -151,7 +154,7 @@ export function Registration({ onSuccess, onSwitchToSignIn }) {
           <div className="input-group1">
             <input type="file" name="profileImageUrl" onChange={handleFileChange} />
             {errors.ProfileImageUrl && <p className="error1">{errors.ProfileImageUrl}</p>}
-          </div>
+          </div> */}
 
 
           <div className="input-group1">

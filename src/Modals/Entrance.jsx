@@ -44,7 +44,7 @@ export function Entrance({ onSuccess, onSwitchToSignUp }) {
     if (validate()) {
       console.log('Sign In Submitted:', formData);
       onSuccess?.('verify-signin');
-      navigate('/entranceVerification');
+      navigate('/home');
     }
     
   };
